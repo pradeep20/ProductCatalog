@@ -1,4 +1,4 @@
-# ProductApp
+# Product Catalog
 
 A full-stack **Product Catalog** application built with **.NET Core Web API** following **Clean Architecture** principles and a modern **Angular** frontend.
 
