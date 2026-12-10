@@ -1,0 +1,10 @@
+/backend/.vs/
+/backend/**/bin/
+/backend/**/obj/
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.angular/
+/frontend/coverage/
+/frontend/tmp/
+/frontend/out-tsc/
+/frontend/bazel-out/

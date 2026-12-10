@@ -1,0 +1,47 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.register-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 1.5rem;
+  box-sizing: border-box;
+}
+
+.register-card {
+  width: min(100%, 440px);
+}
+
+mat-card-content {
+  padding-top: 1.25rem;
+}
+
+form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+form button {
+  justify-self: stretch;
+  min-height: 44px;
+}
+
+.register-prompt {
+  margin: 1.25rem 0 0;
+  text-align: center;
+}
+
+.register-prompt a {
+  color: var(--mat-sys-primary);
+}
+
+.register-error {
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--mat-sys-on-error-container);
+  background: var(--mat-sys-error-container);
+}

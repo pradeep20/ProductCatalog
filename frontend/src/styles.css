@@ -1,0 +1,13 @@
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #f7f8fc;
+  color: #1b1b1f;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}

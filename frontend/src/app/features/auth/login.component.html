@@ -1,0 +1,59 @@
+@let isSubmitting = isSubmitting$ | async;
+
+<main class="login-page">
+  <mat-card appearance="outlined" class="login-card">
+    <mat-card-header>
+      <mat-card-title>Sign in</mat-card-title>
+      <mat-card-subtitle>Sign in to manage your product catalog.</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (error$ | async; as error) {
+        <div class="login-error" role="alert">{{ error }}</div>
+      }
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+        <mat-form-field appearance="outline">
+          <mat-label>Username</mat-label>
+          <input
+            matInput
+            type="text"
+            autocomplete="username"
+            formControlName="username"
+          />
+          @if (loginForm.controls.username.touched && loginForm.controls.username.hasError('required')) {
+            <mat-error>Username is required.</mat-error>
+          }
+          @if (loginForm.controls.username.touched && loginForm.controls.username.hasError('minlength')) {
+            <mat-error>Username must be at least 3 characters.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input
+            matInput
+            type="password"
+            autocomplete="current-password"
+            formControlName="password"
+          />
+          @if (loginForm.controls.password.touched && loginForm.controls.password.hasError('required')) {
+            <mat-error>Password is required.</mat-error>
+          }
+          @if (loginForm.controls.password.touched && loginForm.controls.password.hasError('minlength')) {
+            <mat-error>Password must be at least 8 characters.</mat-error>
+          }
+        </mat-form-field>
+
+        <button mat-flat-button type="submit" [disabled]="loginForm.invalid || isSubmitting">
+          {{ isSubmitting ? 'Signing in...' : 'Sign in' }}
+        </button>
+      </form>
+
+      <p class="register-prompt">
+        Don’t have an account?
+        <a routerLink="/register">Create</a>
+      </p>
+    </mat-card-content>
+  </mat-card>
+</main>

@@ -1,0 +1,71 @@
+@let isSubmitting = isSubmitting$ | async;
+@let serverFieldErrors = serverFieldErrors$ | async;
+
+<h2 mat-dialog-title>{{ isEditing ? 'Edit product' : 'Create product' }}</h2>
+
+<mat-dialog-content>
+  @if (serverBannerError$ | async; as serverBannerError) {
+    <div class="dialog-error" role="alert">{{ serverBannerError }}</div>
+  }
+
+  <form id="product-form" [formGroup]="productForm" (ngSubmit)="onSubmit()" novalidate>
+    <mat-form-field appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput id="name" type="text" formControlName="name" />
+
+      @if (productForm.controls.name.touched && productForm.controls.name.hasError('required')) {
+        <mat-error>Name is required.</mat-error>
+      }
+      @if (productForm.controls.name.touched && productForm.controls.name.hasError('minlength')) {
+        <mat-error>Name must be at least 2 characters.</mat-error>
+      }
+      @for (msg of serverFieldErrors?.['name'] ?? []; track msg) {
+        <mat-error>{{ msg }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Price</mat-label>
+      <input matInput id="price" type="number" step="0.01" formControlName="price" />
+
+      @if (productForm.controls.price.touched && productForm.controls.price.hasError('required')) {
+        <mat-error>Price is required.</mat-error>
+      }
+      @if (productForm.controls.price.touched && productForm.controls.price.hasError('min')) {
+        <mat-error>Price must be greater than 0.</mat-error>
+      }
+      @for (msg of serverFieldErrors?.['price'] ?? []; track msg) {
+        <mat-error>{{ msg }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Stock</mat-label>
+      <input matInput id="stock" type="number" formControlName="stock" />
+
+      @if (productForm.controls.stock.touched && productForm.controls.stock.hasError('required')) {
+        <mat-error>Stock is required.</mat-error>
+      }
+      @if (productForm.controls.stock.touched && productForm.controls.stock.hasError('min')) {
+        <mat-error>Stock cannot be negative.</mat-error>
+      }
+      @for (msg of serverFieldErrors?.['stock'] ?? []; track msg) {
+        <mat-error>{{ msg }}</mat-error>
+      }
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" [mat-dialog-close]="false" [disabled]="isSubmitting">
+    Cancel
+  </button>
+  <button
+    mat-flat-button
+    type="submit"
+    form="product-form"
+    [disabled]="productForm.invalid || isSubmitting"
+  >
+    {{ isSubmitting ? 'Saving...' : isEditing ? 'Save changes' : 'Create product' }}
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,84 @@
+@let isSubmitting = isSubmitting$ | async;
+
+<main class="register-page">
+  <mat-card appearance="outlined" class="register-card">
+    <mat-card-header>
+      <mat-card-title>Create your account</mat-card-title>
+      <mat-card-subtitle>Register to manage your product catalog.</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (error$ | async; as error) {
+        <div class="register-error" role="alert">{{ error }}</div>
+      }
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+        <mat-form-field appearance="outline">
+          <mat-label>Username</mat-label>
+          <input
+            matInput
+            type="text"
+            autocomplete="username"
+            formControlName="username"
+          />
+          @if (registerForm.controls.username.touched && registerForm.controls.username.hasError('required')) {
+            <mat-error>Username is required.</mat-error>
+          }
+          @if (registerForm.controls.username.touched && registerForm.controls.username.hasError('minlength')) {
+            <mat-error>Username must be at least 3 characters.</mat-error>
+          }
+          @if (registerForm.controls.username.touched && registerForm.controls.username.hasError('maxlength')) {
+            <mat-error>Username cannot exceed 64 characters.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input
+            matInput
+            type="password"
+            autocomplete="new-password"
+            formControlName="password"
+          />
+          @if (registerForm.controls.password.touched && registerForm.controls.password.hasError('required')) {
+            <mat-error>Password is required.</mat-error>
+          }
+          @if (registerForm.controls.password.touched && registerForm.controls.password.hasError('minlength')) {
+            <mat-error>Password must be at least 8 characters.</mat-error>
+          }
+          @if (registerForm.controls.password.touched && registerForm.controls.password.hasError('maxlength')) {
+            <mat-error>Password cannot exceed 128 characters.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Confirm password</mat-label>
+          <input
+            matInput
+            type="password"
+            autocomplete="new-password"
+            formControlName="confirmPassword"
+          />
+          @if (registerForm.controls.confirmPassword.touched && registerForm.controls.confirmPassword.hasError('required')) {
+            <mat-error>Please confirm your password.</mat-error>
+          }
+          @if (
+            registerForm.controls.confirmPassword.touched &&
+            registerForm.hasError('passwordMismatch')
+          ) {
+            <mat-error>Passwords do not match.</mat-error>
+          }
+        </mat-form-field>
+
+        <button mat-flat-button type="submit" [disabled]="registerForm.invalid || isSubmitting">
+          {{ isSubmitting ? 'Creating account...' : 'Create account' }}
+        </button>
+      </form>
+
+      <p class="login-prompt">
+        Already have an account?
+        <a routerLink="/login">Sign in</a>
+      </p>
+    </mat-card-content>
+  </mat-card>
+</main>
